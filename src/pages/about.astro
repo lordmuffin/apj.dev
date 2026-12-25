@@ -7,6 +7,8 @@ import { site } from '../site.config';
     <h1>About</h1>
     <p class="meta">{site.role} · {site.location}</p>
 
+    <p>New here? <a href="/start/">Start here</a>.</p>
+
     <p>I'm a platform engineering leader running a <strong>reverse Conway maneuver</strong>: deliberately structuring teams to produce the architecture I want, rather than letting the org chart dictate the system. My technical strategy and people leadership are intertwined on purpose.</p>
 
     <p>Day to day I lead the enterprise platform team at {site.company}. We're scaling Kubernetes across the org, building the internal developer platform that sits on top of it, and reshaping team boundaries to match.</p>
@@ -27,6 +29,6 @@ import { site } from '../site.config';
     </ul>
 
     <h2>Reach me</h2>
-    <p>Email <a href={site.socials.email}>{site.email}</a> · <a href={site.socials.linkedin}>LinkedIn</a> · <a href={site.socials.github}>GitHub</a></p>
+    <p><a href={site.socials.linkedin}>LinkedIn</a> · <a href={site.socials.github}>GitHub</a></p>
   </article>
 </Base>

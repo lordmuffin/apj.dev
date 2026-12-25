@@ -240,6 +240,24 @@ h2.eyebrow {
   margin: 24px 0;
   font-style: italic;
 }
+.article blockquote p { color: var(--dim); }
+.article :not(pre) > code { overflow-wrap: anywhere; }
+.article table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 24px 0;
+  color: #d6d6dc;
+}
+.article th, .article td {
+  border: 1px solid var(--rule);
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.article th { background: var(--panel); }
+.article td code { overflow-wrap: normal; }
 
 /* ---------- footer ---------- */
 .site-footer {

@@ -1,4 +1,4 @@
-# andrewjackson.dev
+# blog.apj.dev
 
 Personal site, résumé, and blog. Astro static site, self-hosted in the homelab behind Traefik.
 
@@ -15,11 +15,14 @@ Personal site, résumé, and blog. Astro static site, self-hosted in the homelab
 | What | Where |
 |---|---|
 | Name, role, intro, stats, experience, skills, certs, socials | `src/site.config.ts` |
-| Blog posts | `src/content/blog/*.md` (frontmatter: `title`, `description`, `pubDate`, `tags`, `draft`) |
+| Blog posts (served under `/writing/`) | `src/content/blog/*.md` (frontmatter: `title`, `description`, `pubDate`, `tags`, `draft`) |
+| Start here page | `src/pages/start.astro` |
 | About page prose | `src/pages/about.astro` |
 | Colors / type / layout | `src/styles/global.css` (CSS variables at the top) |
 
 The whole site reads from `src/site.config.ts` — change a job title there and it updates the home page, about page, and OG tags at once.
+
+A post is published only if `draft` is not `true` and its `pubDate` is not in the future at build time. A date without a time means midnight UTC. A future-dated post does not appear on its own: the site has to be rebuilt on or after that date.
 
 ## Local dev
 
@@ -59,7 +62,7 @@ Run the build in any LXC with Node 22 installed, then either:
 
 ## Domain
 
-Update `astro.config.mjs` (`site:`), `public/robots.txt` (sitemap URL), and the Traefik `Host(...)` rule in `docker-compose.yml` when the real domain is set.
+The site address is `https://blog.apj.dev`, set in `astro.config.mjs` (`site:`), `public/robots.txt` (sitemap URL) and `src/site.config.ts` (`domain`). The Traefik `Host(...)` rule in `docker-compose.yml` still names `andrewjackson.dev`; change it before using the Docker deploy.
 
 ## What's intentionally simple
 

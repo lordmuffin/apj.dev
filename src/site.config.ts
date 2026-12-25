@@ -2,8 +2,7 @@
 export const site = {
   name: 'Andrew Jackson',
   shortMark: 'andrew',
-  domain: 'andrewjackson.dev',
-  email: 'andrew@example.com',
+  domain: 'blog.apj.dev',
   location: 'Minneapolis, MN',
   role: 'Manager, Enterprise Platform',
   company: 'Inspire Medical Systems',
@@ -13,8 +12,7 @@ export const site = {
   ctaBadge: 'Open to platform leadership conversations',
   socials: {
     linkedin: 'https://www.linkedin.com/in/ajack/',
-    github: 'https://github.com/ajack',
-    email: 'mailto:andrew@example.com'
+    github: 'https://github.com/lordmuffin'
   },
   stats: [
     { k: 'Role', v: 'Manager, Platform', sub: 'Inspire' },

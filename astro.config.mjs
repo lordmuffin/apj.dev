@@ -1,9 +1,11 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Update site to your real domain before deploying
 export default defineConfig({
-  site: 'https://apj.dev',
+  site: 'https://blog.apj.dev',
+  redirects: {
+    '/blog': '/writing'
+  },
   integrations: [sitemap()],
   build: {
     format: 'directory'

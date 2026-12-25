@@ -9,7 +9,7 @@ import '../styles/global.css';
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Connect with Andrew Jackson</title>
-  <meta name="description" content="Platform engineering leader. Follow along on LinkedIn, YouTube, and email." />
+  <meta name="description" content="Platform engineering leader. Follow along on LinkedIn." />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <style>
     body {
@@ -82,17 +82,6 @@ import '../styles/global.css';
       box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     }
 
-    .btn.ghost {
-      border: 1px solid var(--rule);
-      color: var(--dim);
-      background: transparent;
-    }
-
-    .btn.ghost:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    }
-
     footer {
       margin-top: 48px;
       font-size: 13px;
@@ -117,11 +106,10 @@ import '../styles/global.css';
   </header>
   <div class="btns">
     <a href={site.socials.linkedin} class="btn primary">Follow on LinkedIn →</a>
-    <a href="#youtube" class="btn secondary">Subscribe on YouTube →</a>
-    <a href="https://beyond-devops.beehiiv.com/subscribe" class="btn ghost">Join the email list →</a>
+    <a href="/writing/" class="btn secondary">Read the writing →</a>
   </div>
   <footer>
-    <small>Platform builder. Writing about what comes after the DevOps title. <a href="/">andrewjackson.dev</a></small>
+    <small>Platform builder. Writing about what comes after the DevOps title. <a href="/">{site.domain}</a></small>
   </footer>
 </body>
 </html>

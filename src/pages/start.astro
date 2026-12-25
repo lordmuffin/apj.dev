@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPublishedPosts } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Start here">
+  <article class="article">
+    <h1>Start here</h1>
+
+    <p>If you're new here, here's the deal.</p>
+
+    <p>I write about one idea from two angles.</p>
+
+    <p>Platform engineering isn't an infrastructure problem. It's an org-design problem. Conway's Law decides your architecture whether you plan for it or not. That's the thesis behind the book I'm writing, Beyond DevOps.</p>
+
+    <p>To keep myself honest, I build a fully self-hosted, sovereign AI stack in my homelab and show the work: the wins and the 2am reroutes.</p>
+
+    <p>Two series to follow: <strong>Reverse Conway Field Notes</strong>, the org design under the platform, and <strong>Sovereign Stack</strong>, self-hosting an AI stack from scratch.</p>
+  </article>
+
+  {posts.length > 0 && (
+    <div class="posts" style="max-width:720px;margin:48px auto 0">
+      {posts.map((p) => (
+        <a class="post" href={`/writing/${p.slug}/`}>
+          <div>
+            <h3>{p.data.title}</h3>
+            <div class="meta">{fmt(p.data.pubDate)}{p.data.tags.length > 0 && ` · ${p.data.tags.join(', ')}`}</div>
+            {p.data.description && <p style="margin:6px 0 0;color:var(--dim);font-size:14px">{p.data.description}</p>}
+          </div>
+          <div class="arrow">→</div>
+        </a>
+      ))}
+    </div>
+  )}
+</Base>
