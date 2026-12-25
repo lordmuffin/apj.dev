@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://blog.apj.dev',
   redirects: {
-    '/blog': '/writing'
+    '/blog': '/writing/'
   },
   integrations: [sitemap()],
   build: {

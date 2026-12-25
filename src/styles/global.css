@@ -55,6 +55,11 @@ a:hover { color: var(--accent); }
   font-weight: 600;
 }
 .site-header nav a.cta:hover { color: #fff; opacity: .9; }
+@media (max-width: 540px) {
+  .site-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+  .site-header nav a { margin-left: 0; }
+}
 
 /* ---------- hero ---------- */
 .hero {

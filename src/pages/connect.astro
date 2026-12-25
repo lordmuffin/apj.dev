@@ -1,6 +1,8 @@
 ---
 import { site } from '../site.config';
 import '../styles/global.css';
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -10,6 +12,8 @@ import '../styles/global.css';
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Connect with Andrew Jackson</title>
   <meta name="description" content="Platform engineering leader. Follow along on LinkedIn." />
+  <meta property="og:url" content={canonicalURL.href} />
+  <link rel="canonical" href={canonicalURL.href} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <style>
     body {
