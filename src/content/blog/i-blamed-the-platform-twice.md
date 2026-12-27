@@ -3,7 +3,7 @@ title: "I Blamed the Platform Twice"
 description: "I tore Kubernetes out of my homelab, then put it back. Both times the platform wasn't the problem."
 pubDate: 2026-07-27
 tags: ["homelab", "kubernetes", "sovereign-stack"]
-draft: true
+draft: false
 ---
 
 *First published July 27, 2026. The numbers are from that week.*

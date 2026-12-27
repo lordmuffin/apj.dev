@@ -3,7 +3,7 @@ title: "Platform Engineering Is a Liability (The Title, Not the Work)"
 description: "The defensible work under the platform engineering title isn't tooling. It's org design."
 pubDate: 2026-07-15
 tags: ["platform-engineering", "reverse-conway-field-notes"]
-draft: true
+draft: false
 ---
 
 *First published July 15, 2026.*

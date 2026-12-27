@@ -3,7 +3,7 @@ title: "The Reverse-Conway Readiness Checklist"
 description: "Five tells, ten points, and the one line on your org chart worth moving. Free, no email required."
 pubDate: 2026-07-20
 tags: ["platform-engineering", "reverse-conway-field-notes"]
-draft: true
+draft: false
 ---
 
 *First published July 20, 2026.*

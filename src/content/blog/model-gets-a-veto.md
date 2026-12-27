@@ -1,9 +1,9 @@
 ---
 title: "The Model Gets a Veto, Not a Vote"
 description: "Every place I let an AI into my stack, it can say no. Nowhere can it say yes."
-pubDate: 2027-01-05
+pubDate: 2026-12-27
 tags: ["ai-agents", "reverse-conway-field-notes"]
-draft: true
+draft: false
 ---
 
 I wrote an architecture decision record for my homelab's capacity planner, and the most important sentence in it is an admission.
