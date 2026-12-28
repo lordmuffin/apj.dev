@@ -1,0 +1,24 @@
+---
+import { site } from '../site.config';
+---
+{site.contactForm ? (
+  <div class="contact">
+    <p class="lede">Send me a message here, or find me on LinkedIn.</p>
+    <form method="post" action={site.contactForm}>
+      <div class="pair">
+        <label>Name<input name="name" autocomplete="name" required maxlength="100" /></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
+      </div>
+      <label>Message<textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+      <div class="trap" aria-hidden="true">
+        <label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <div class="btns">
+        <button class="primary" type="submit">Send message</button>
+        <a class="ghost" href={site.socials.linkedin}>LinkedIn →</a>
+      </div>
+    </form>
+  </div>
+) : (
+  <p>Best reached on <a href={site.socials.linkedin} style="color:var(--accent)">LinkedIn</a>.</p>
+)}

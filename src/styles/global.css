@@ -210,6 +210,38 @@ h2.eyebrow {
 .post .meta { color: var(--dim); font-size: 13px; }
 .post .arrow { color: var(--dim); font-size: 18px; }
 
+/* ---------- contact form ---------- */
+.contact { max-width: 640px; }
+.contact label { display: block; margin-bottom: 16px; font-size: 14px; font-weight: 500; }
+.contact .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+@media (max-width: 540px) { .contact .pair { grid-template-columns: 1fr; } }
+.contact input, .contact textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid #6b6b76;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 16px; /* smaller makes iPhones zoom in on tap */
+}
+.contact textarea { resize: vertical; }
+.contact .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.contact .btns a, .contact .btns button { margin: 0; }
+.contact .btns button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.contact :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.contact .trap { position: absolute; left: -9999px; }
+
 /* ---------- article (blog post) ---------- */
 .article {
   max-width: 720px;
