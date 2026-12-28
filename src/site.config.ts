@@ -19,7 +19,7 @@ export const site = {
   contactForm: 'https://contact.apj.dev/',
   // Cloudflare Web Analytics token. Not a secret: it is in every page. Empty means
   // no analytics script at all.
-  analyticsToken: '',
+  analyticsToken: '6ceb047437c24ded80405fd8afc9d087',
   stats: [
     { k: 'Role', v: 'Manager, Platform', sub: 'Inspire' },
     { k: 'Location', v: 'Minneapolis, MN' },
