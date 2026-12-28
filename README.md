@@ -60,12 +60,16 @@ Run the build in any LXC with Node 22 installed, then either:
 - serve `./dist` from a system nginx (`/etc/nginx/sites-enabled/andrewjackson.conf` — copy the `nginx.conf` from this repo as a starting point), or
 - run the same Dockerfile inside the LXC if you have Docker there.
 
+## Contact form
+
+The form on the home page posts to `contactForm` in `src/site.config.ts`, a small Cloudflare Worker that emails each message. The Worker is in the homelab-gitops repo (`opentofu-cloud/blog-contact`, `docs/blog-contact.md`). It sends people back to `/contact/sent/`, so keep that page.
+
 ## Domain
 
 The site address is `https://blog.apj.dev`, set in `astro.config.mjs` (`site:`), `public/robots.txt` (sitemap URL) and `src/site.config.ts` (`domain`). The Traefik `Host(...)` rule in `docker-compose.yml` still names `andrewjackson.dev`; change it before using the Docker deploy.
 
 ## What's intentionally simple
 
-- No JS framework on the page — Astro ships zero JS by default and that's kept.
+- No JS framework on the page — Astro ships zero JS by default and that's kept. The contact form is plain HTML.
 - No CMS. Posts are markdown files in git. Add MDX later if you want React/Vue islands.
-- No analytics wired up — add Plausible/Umami when ready.
+- Analytics is Cloudflare Web Analytics: one small script, no cookies. It loads only when `analyticsToken` in `src/site.config.ts` is set.

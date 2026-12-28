@@ -1,4 +1,5 @@
 ---
+import Analytics from '../components/Analytics.astro';
 import { site } from '../site.config';
 import '../styles/global.css';
 
@@ -102,6 +103,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       color: var(--fg);
     }
   </style>
+  <Analytics />
 </head>
 <body>
   <header>

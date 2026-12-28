@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
 import { getPublishedPosts } from '../lib/posts';
 import { site } from '../site.config';
 
@@ -69,6 +70,6 @@ const fmt = (d: Date) =>
 
   <section id="contact">
     <h2 class="eyebrow">Contact</h2>
-    <p>Best reached on <a href={site.socials.linkedin} style="color:var(--accent)">LinkedIn</a>.</p>
+    <Contact />
   </section>
 </Base>

@@ -6,7 +6,7 @@ export default defineConfig({
   redirects: {
     '/blog': '/writing/'
   },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/contact/sent') })],
   build: {
     format: 'directory'
   }

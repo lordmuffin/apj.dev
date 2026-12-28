@@ -14,6 +14,12 @@ export const site = {
     linkedin: 'https://www.linkedin.com/in/ajack/',
     github: 'https://github.com/lordmuffin'
   },
+  // Where the contact form posts. The receiver emails each message; its code is in
+  // homelab-gitops (docs/blog-contact.md). Empty hides the form.
+  contactForm: 'https://contact.apj.dev/',
+  // Cloudflare Web Analytics token. Not a secret: it is in every page. Empty means
+  // no analytics script at all.
+  analyticsToken: '',
   stats: [
     { k: 'Role', v: 'Manager, Platform', sub: 'Inspire' },
     { k: 'Location', v: 'Minneapolis, MN' },

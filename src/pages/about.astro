@@ -29,6 +29,6 @@ import { site } from '../site.config';
     </ul>
 
     <h2>Reach me</h2>
-    <p><a href={site.socials.linkedin}>LinkedIn</a> · <a href={site.socials.github}>GitHub</a></p>
+    <p>{site.contactForm && <><a href="/#contact">Send me a message</a> · </>}<a href={site.socials.linkedin}>LinkedIn</a> · <a href={site.socials.github}>GitHub</a></p>
   </article>
 </Base>
