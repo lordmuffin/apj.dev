@@ -12,7 +12,7 @@ Here are three from the last two months.
 
 ## The alerts that buried the alerts
 
-My agents sent 600 notifications in under an hour and hit my hourly limit. Only two of the 600 were approval requests. The next two approval requests were dropped with the rest. I had capped the volume and never ranked what a missed message costs.
+My agents sent 600 notifications in under an hour and hit my hourly limit. Only two of the 600 were for an approval. The next approval request was dropped on both of my devices, with the rest. I had capped the volume and never ranked what a missed message costs.
 
 ## The reboot
 
