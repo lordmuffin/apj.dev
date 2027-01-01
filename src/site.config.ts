@@ -2,7 +2,9 @@
 export const site = {
   name: 'Andrew Jackson',
   shortMark: 'andrew',
-  domain: 'blog.apj.dev',
+  // No slash at the end. The home site and the blog are one build: see README, Domain.
+  homeUrl: 'https://apj.dev',
+  blogUrl: 'https://blog.apj.dev',
   location: 'Minneapolis, MN',
   role: 'Manager, Enterprise Platform',
   company: 'Inspire Medical Systems',

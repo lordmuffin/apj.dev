@@ -62,6 +62,6 @@ Two running series carry it:
 
 **Sovereign Stack:** building a fully self-hosted, sovereign AI stack from scratch in my homelab, in public, wins and 2am reroutes included.
 
-If platform engineering is a title you hold, a team you fund, or a job you're hiring for, start with the [Reverse-Conway Readiness Checklist](/writing/reverse-conway-readiness-checklist/) and run it against your own org chart this week. New pieces land here first, and the RSS feed or my LinkedIn will tell you when.
+If platform engineering is a title you hold, a team you fund, or a job you're hiring for, start with the [Reverse-Conway Readiness Checklist](/reverse-conway-readiness-checklist/) and run it against your own org chart this week. New pieces land here first, and the RSS feed or my LinkedIn will tell you when.
 
 — Andrew

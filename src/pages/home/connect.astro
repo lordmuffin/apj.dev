@@ -1,9 +1,10 @@
 ---
-import Analytics from '../components/Analytics.astro';
-import { site } from '../site.config';
-import '../styles/global.css';
+import Analytics from '../../components/Analytics.astro';
+import { blogUrl, canonical, homeUrl } from '../../lib/urls';
+import { site } from '../../site.config';
+import '../../styles/global.css';
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = canonical(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -13,8 +14,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Connect with Andrew Jackson</title>
   <meta name="description" content="Platform engineering leader. Follow along on LinkedIn." />
-  <meta property="og:url" content={canonicalURL.href} />
-  <link rel="canonical" href={canonicalURL.href} />
+  <meta property="og:url" content={canonicalURL} />
+  <link rel="canonical" href={canonicalURL} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <style>
     body {
@@ -112,10 +113,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   </header>
   <div class="btns">
     <a href={site.socials.linkedin} class="btn primary">Follow on LinkedIn →</a>
-    <a href="/writing/" class="btn secondary">Read the writing →</a>
+    <a href={blogUrl()} class="btn secondary">Read the blog →</a>
   </div>
   <footer>
-    <small>Platform builder. Writing about what comes after the DevOps title. <a href="/">{site.domain}</a></small>
+    <small>Platform builder. Writing about what comes after the DevOps title. <a href={homeUrl()}>{new URL(site.homeUrl).host}</a></small>
   </footer>
 </body>
 </html>

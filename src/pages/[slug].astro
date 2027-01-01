@@ -1,7 +1,7 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Base from '../layouts/Base.astro';
 import type { CollectionEntry } from 'astro:content';
-import { getPublishedPosts } from '../../lib/posts';
+import { getPublishedPosts } from '../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -17,7 +17,7 @@ const { Content } = await post.render();
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
-<Base title={post.data.title} description={post.data.description} current="writing">
+<Base title={post.data.title} description={post.data.description} current="blog">
   <article class="article">
     <h1>{post.data.title}</h1>
     <div class="meta">
@@ -25,6 +25,6 @@ const fmt = (d: Date) =>
       {post.data.tags.length > 0 && ` · ${post.data.tags.join(', ')}`}
     </div>
     <Content />
-    <p style="margin-top:64px"><a href="/writing/" style="color:var(--dim)">← All posts</a></p>
+    <p style="margin-top:64px"><a href="/" style="color:var(--dim)">← All posts</a></p>
   </article>
 </Base>

@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import Contact from '../../components/Contact.astro';
+import { getPublishedPosts } from '../../lib/posts';
+import { blogUrl } from '../../lib/urls';
+import { site } from '../../site.config';
+
+const posts = (await getPublishedPosts()).slice(0, 3);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<Base current="home">
+  <section class="hero">
+    <div>
+      <span class="badge"><span class="dot"></span> {site.ctaBadge}</span>
+      <h1>Platform engineering, <span class="grad">team topology</span>, and the work between them.</h1>
+      <p class="lede">{site.intro}</p>
+      <div class="btns">
+        <a class="primary" href="#work">View résumé</a>
+        <a class="ghost" href={blogUrl()}>Read the blog →</a>
+      </div>
+    </div>
+    <aside class="stat-card">
+      {site.stats.map((s) => (
+        <div class="stat">
+          <div class="k">{s.k}</div>
+          <div class="v">{s.v}{s.sub && <small>{s.sub}</small>}</div>
+        </div>
+      ))}
+    </aside>
+  </section>
+
+  <section id="work">
+    <h2 class="eyebrow">Experience</h2>
+    <div class="grid">
+      {site.experience.map((e) => (
+        <article class="card">
+          <div class="role">
+            <h3>{e.role}</h3>
+            <span class="when">{e.when}</span>
+          </div>
+          <p>{e.org} · {e.summary}</p>
+        </article>
+      ))}
+    </div>
+    <div class="chips">
+      {site.skills.map((s) => <span class="chip">{s}</span>)}
+    </div>
+  </section>
+
+  <section id="blog">
+    <h2 class="eyebrow">Latest from the blog</h2>
+    {posts.length === 0 ? (
+      <p style="color:var(--dim)">No posts yet.</p>
+    ) : (
+      <div class="posts">
+        {posts.map((p) => (
+          <a class="post" href={blogUrl(`/${p.slug}/`)}>
+            <div>
+              <h3>{p.data.title}</h3>
+              <div class="meta">{fmt(p.data.pubDate)}{p.data.tags.length > 0 && ` · ${p.data.tags.join(', ')}`}</div>
+            </div>
+            <div class="arrow">→</div>
+          </a>
+        ))}
+      </div>
+    )}
+    <p style="margin-top:16px"><a href={blogUrl()} style="color:var(--dim)">All posts →</a></p>
+  </section>
+
+  <section id="contact">
+    <h2 class="eyebrow">Contact</h2>
+    <Contact />
+  </section>
+</Base>

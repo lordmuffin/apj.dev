@@ -1,0 +1,28 @@
+---
+// Addresses from before the blog moved to the root of blog.apj.dev and the home site
+// to apj.dev. People have these links, so keep them working.
+import Moved from '../layouts/Moved.astro';
+import { getPublishedPosts } from '../lib/posts';
+import { blogUrl, homeUrl } from '../lib/urls';
+import { site } from '../site.config';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const blog = `Blog — ${site.name}`;
+  const moved = (old: string, to: string, title: string, description: string | undefined = site.tagline) => ({
+    params: { old },
+    props: { to, title, description }
+  });
+  return [
+    moved('writing', blogUrl(), blog),
+    moved('blog', blogUrl(), blog),
+    ...posts.map((p) =>
+      moved(`writing/${p.slug}`, blogUrl(`/${p.slug}/`), `${p.data.title} — ${site.name}`, p.data.description)
+    ),
+    moved('about', homeUrl('/about/'), `About — ${site.name}`),
+    moved('connect', homeUrl('/connect/'), 'Connect with Andrew Jackson'),
+    moved('contact/sent', homeUrl('/contact/sent/'), `Message sent — ${site.name}`)
+  ];
+}
+---
+<Moved {...Astro.props} />

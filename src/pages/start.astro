@@ -25,7 +25,7 @@ const fmt = (d: Date) =>
   {posts.length > 0 && (
     <div class="posts" style="max-width:720px;margin:48px auto 0">
       {posts.map((p) => (
-        <a class="post" href={`/writing/${p.slug}/`}>
+        <a class="post" href={`/${p.slug}/`}>
           <div>
             <h3>{p.data.title}</h3>
             <div class="meta">{fmt(p.data.pubDate)}{p.data.tags.length > 0 && ` · ${p.data.tags.join(', ')}`}</div>

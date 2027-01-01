@@ -1,5 +1,6 @@
 ---
 import { site } from '../site.config';
+import { blogUrl } from '../lib/urls';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -7,6 +8,6 @@ const year = new Date().getFullYear();
   <div>
     <a href={site.socials.linkedin}>LinkedIn</a> ·
     <a href={site.socials.github}>GitHub</a> ·
-    <a href="/rss.xml">RSS</a>
+    <a href={blogUrl('/rss.xml')}>RSS</a>
   </div>
 </footer>

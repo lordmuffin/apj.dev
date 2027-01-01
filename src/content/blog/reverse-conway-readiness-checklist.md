@@ -8,7 +8,7 @@ draft: false
 
 *First published July 20, 2026.*
 
-This is the instrument behind [Platform Engineering Is a Liability](/writing/platform-engineering-is-a-liability/). It's free, with no email required. Print it, take it into your next planning meeting, and score honestly.
+This is the instrument behind [Platform Engineering Is a Liability](/platform-engineering-is-a-liability/). It's free, with no email required. Print it, take it into your next planning meeting, and score honestly.
 
 **Find the one line worth moving.**
 

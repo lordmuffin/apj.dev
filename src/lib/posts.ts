@@ -8,5 +8,8 @@ export async function getPublishedPosts() {
     'blog',
     ({ data }) => !data.draft && data.pubDate.valueOf() <= now
   );
-  return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  // Same day: by name, so the order doesn't change from one build to the next.
+  return posts.sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || (a.slug < b.slug ? -1 : 1)
+  );
 }

@@ -3,6 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
 import { site } from '../site.config';
+import { blogUrl, canonical } from '../lib/urls';
 import '../styles/global.css';
 
 const { title, description, current, noindex } = Astro.props as {
@@ -14,7 +15,7 @@ const { title, description, current, noindex } = Astro.props as {
 
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.role}`;
 const pageDesc = description ?? site.tagline;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = canonical(Astro.url.pathname);
 ---
 <!doctype html>
 <html lang="en">
@@ -27,10 +28,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={pageDesc} />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content={canonicalURL.href} />
-  <link rel="canonical" href={canonicalURL.href} />
+  <meta property="og:url" content={canonicalURL} />
+  <link rel="canonical" href={canonicalURL} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="alternate" type="application/rss+xml" title={`${site.name} — Blog`} href="/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title={`${site.name} — Blog`} href={blogUrl('/rss.xml')} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />

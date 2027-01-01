@@ -1,13 +1,14 @@
 ---
-import Base from '../layouts/Base.astro';
-import { site } from '../site.config';
+import Base from '../../layouts/Base.astro';
+import { blogUrl, homeUrl } from '../../lib/urls';
+import { site } from '../../site.config';
 ---
 <Base title="About" current="about">
   <article class="article">
     <h1>About</h1>
     <p class="meta">{site.role} · {site.location}</p>
 
-    <p>New here? <a href="/start/">Start here</a>.</p>
+    <p>New here? <a href={blogUrl('/start/')}>Start here</a>.</p>
 
     <p>I'm a platform engineering leader running a <strong>reverse Conway maneuver</strong>: deliberately structuring teams to produce the architecture I want, rather than letting the org chart dictate the system. My technical strategy and people leadership are intertwined on purpose.</p>
 
@@ -29,6 +30,6 @@ import { site } from '../site.config';
     </ul>
 
     <h2>Reach me</h2>
-    <p>{site.contactForm && <><a href="/#contact">Send me a message</a> · </>}<a href={site.socials.linkedin}>LinkedIn</a> · <a href={site.socials.github}>GitHub</a></p>
+    <p>{site.contactForm && <><a href={homeUrl('/#contact')}>Send me a message</a> · </>}<a href={site.socials.linkedin}>LinkedIn</a> · <a href={site.socials.github}>GitHub</a></p>
   </article>
 </Base>
