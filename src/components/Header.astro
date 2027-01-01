@@ -1,13 +1,14 @@
 ---
 import { site } from '../site.config';
+import { blogUrl, homeUrl } from '../lib/urls';
 const { current } = Astro.props as { current?: string };
 ---
 <header class="site-header">
-  <a href="/" class="mark">{site.shortMark}<span>.</span>jackson</a>
+  <a href={homeUrl()} class="mark">{site.shortMark}<span>.</span>jackson</a>
   <nav>
-    <a href="/#work" class:list={[current === 'work' && 'active']}>Work</a>
-    <a href="/writing/" class:list={[current === 'writing' && 'active']}>Writing</a>
-    <a href="/about" class:list={[current === 'about' && 'active']}>About</a>
-    <a href="/#contact" class="cta">Get in touch</a>
+    <a href={homeUrl('/#work')} class:list={[current === 'work' && 'active']}>Work</a>
+    <a href={blogUrl()} class:list={[current === 'blog' && 'active']}>Blog</a>
+    <a href={homeUrl('/about/')} class:list={[current === 'about' && 'active']}>About</a>
+    <a href={homeUrl('/#contact')} class="cta">Get in touch</a>
   </nav>
 </header>

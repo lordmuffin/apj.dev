@@ -1,6 +1,6 @@
-# blog.apj.dev
+# apj.dev and blog.apj.dev
 
-Personal site, résumé, and blog. Astro static site, self-hosted in the homelab behind Traefik.
+Personal site and résumé at `https://apj.dev`, blog at `https://blog.apj.dev`. One Astro static site, one build, published to GitHub Pages by every push to `main`.
 
 ## Stack
 
@@ -15,9 +15,10 @@ Personal site, résumé, and blog. Astro static site, self-hosted in the homelab
 | What | Where |
 |---|---|
 | Name, role, intro, stats, experience, skills, certs, socials | `src/site.config.ts` |
-| Blog posts (served under `/writing/`) | `src/content/blog/*.md` (frontmatter: `title`, `description`, `pubDate`, `tags`, `draft`) |
+| Blog posts (served at `blog.apj.dev/<name>/`) | `src/content/blog/*.md` (frontmatter: `title`, `description`, `pubDate`, `tags`, `draft`) |
 | Start here page | `src/pages/start.astro` |
-| About page prose | `src/pages/about.astro` |
+| Home page | `src/pages/home/index.astro` |
+| About page prose | `src/pages/home/about.astro` |
 | Colors / type / layout | `src/styles/global.css` (CSS variables at the top) |
 
 The whole site reads from `src/site.config.ts` — change a job title there and it updates the home page, about page, and OG tags at once.
@@ -62,11 +63,20 @@ Run the build in any LXC with Node 22 installed, then either:
 
 ## Contact form
 
-The form on the home page posts to `contactForm` in `src/site.config.ts`, a small Cloudflare Worker that emails each message. The Worker is in the homelab-gitops repo (`opentofu-cloud/blog-contact`, `docs/blog-contact.md`). It sends people back to `/contact/sent/`, so keep that page.
+The form on the home page posts to `contactForm` in `src/site.config.ts`, a small Cloudflare Worker that emails each message. The Worker is in the homelab-gitops repo (`opentofu-cloud/blog-contact`, `docs/blog-contact.md`). It sends people back to `apj.dev/contact/sent/`, so keep that page.
 
 ## Domain
 
-The site address is `https://blog.apj.dev`, set in `astro.config.mjs` (`site:`), `public/robots.txt` (sitemap URL) and `src/site.config.ts` (`domain`). The Traefik `Host(...)` rule in `docker-compose.yml` still names `andrewjackson.dev`; change it before using the Docker deploy.
+| Address | Pages | Served by |
+|---|---|---|
+| `https://blog.apj.dev` | everything in `src/pages/` | GitHub Pages (the custom domain in the repo's Pages settings) |
+| `https://apj.dev` | `src/pages/home/`, without the `/home` | a small Cloudflare Worker that shows `blog.apj.dev/home/` at `apj.dev` (homelab-gitops, `opentofu-cloud/blog-contact/worker/home.js`) |
+
+Both addresses are set in `src/site.config.ts` (`homeUrl`, `blogUrl`); the blog's is also in `astro.config.mjs` (`site:`) and `public/robots.txt`. Link between pages with `homeUrl()` and `blogUrl()` from `src/lib/urls.ts`, so links work on both addresses and in `npm run dev`, where the home site is at `http://localhost:4321/home/`.
+
+Old addresses (`/writing/...`, `/about/`, `/connect/`, `/contact/sent/` on the blog) send people on: `src/pages/[...old].astro`. Shared links point at them, so keep them. The feed stays at `/rss.xml`, and posts keep their old ids there so that feed readers don't show them as new.
+
+The Traefik `Host(...)` rule in `docker-compose.yml` still names `andrewjackson.dev`, and the Docker deploy serves the blog with the home site under `/home/`; change both before using it.
 
 ## What's intentionally simple
 

@@ -1,0 +1,24 @@
+---
+// An old address that sends people on. GitHub Pages can't answer with a real redirect,
+// so the page does it itself. It keeps the title and description, so a link that was
+// already shared still shows a proper preview.
+const { to, title, description } = Astro.props as { to: string; title: string; description?: string };
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{title}</title>
+  <meta http-equiv="refresh" content={`0;url=${to}`} />
+  <link rel="canonical" href={to} />
+  {description && <meta name="description" content={description} />}
+  <meta property="og:title" content={title} />
+  {description && <meta property="og:description" content={description} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={to} />
+</head>
+<body>
+  <p>This page moved to <a href={to}>{to}</a>.</p>
+</body>
+</html>

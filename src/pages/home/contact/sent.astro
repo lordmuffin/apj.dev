@@ -1,0 +1,12 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { blogUrl } from '../../../lib/urls';
+import { site } from '../../../site.config';
+---
+<Base title="Message sent" noindex>
+  <article class="article">
+    <h1>Thanks, your message is on its way.</h1>
+    <p>It goes straight to my inbox, with your email address so I can write back.</p>
+    <p>In the meantime, <a href={blogUrl()}>read the blog</a> or <a href={site.socials.linkedin}>connect on LinkedIn</a>.</p>
+  </article>
+</Base>
